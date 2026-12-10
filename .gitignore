@@ -1,0 +1,23 @@
+# Секреты
+.env
+
+# База данных (локальная, у каждого своя)
+*.db
+*.db-journal
+
+# venv
+venv/
+.venv/
+
+# PyCharm
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+
+# Docker: данные контейнера (база, кэш моделей)
+data/
+
+# Codex CLI — личный секрет (~/.codex/auth.json), не для git
+codex-auth/

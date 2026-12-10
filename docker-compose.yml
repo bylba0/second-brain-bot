@@ -1,0 +1,24 @@
+services:
+  second-brain-bot:
+    build: .
+    container_name: second-brain-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    # host — чтобы из контейнера localhost:11434 указывал на Ollama,
+    # которая крутится прямо на хосте (не в этом compose-файле).
+    # Не нужен, если используешь только облачные провайдеры (gemini/openai/anthropic) —
+    # тогда можно убрать эту строку, порт наружу всё равно не нужен.
+    network_mode: "host"
+    volumes:
+      # заметки — переживают пересборку и перезапуск контейнера
+      - ./data:/app/data
+      # кэш модели эмбеддингов — чтобы не качать ~120 МБ заново при каждом старте
+      - hf-cache:/home/app/.cache/huggingface
+      # логин Codex CLI (провайдер codex) — переживает пересборку контейнера.
+      # Логиниться нужно ВНУТРИ контейнера: docker compose exec -it second-brain-bot codex login
+      # (не на хосте — хостовый codex контейнер всё равно не увидит)
+      - ./codex-auth:/home/app/.codex
+
+volumes:
+  hf-cache:
